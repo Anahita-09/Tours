@@ -1,0 +1,548 @@
+[gd_scene format=3 uid="uid://c35xbsh6sdtd0"]
+
+[ext_resource type="PackedScene" uid="uid://c8astipr2ktew" path="res://paris/player_paris.tscn" id="1_53qgs"]
+[ext_resource type="Script" uid="uid://bg47ldlro874v" path="res://paris/paris.gd" id="1_fo76b"]
+[ext_resource type="PackedScene" uid="uid://vwcbwhpxndln" path="res://paris/Assets Pack/Assets Pack/CliffProps/cliffProps1.glb" id="3_16y7u"]
+[ext_resource type="PackedScene" uid="uid://do280mp1go4do" path="res://paris/Assets Pack/Assets Pack/CliffProps/cliffProps2.glb" id="4_msl6q"]
+[ext_resource type="PackedScene" uid="uid://drw401qpf03bd" path="res://paris/Assets Pack/Assets Pack/CliffProps/cliffProps3.glb" id="5_fo76b"]
+[ext_resource type="PackedScene" uid="uid://bbvnjru6s637v" path="res://paris/Assets Pack/Assets Pack/CliffProps/cliffProps4.glb" id="6_xvm8m"]
+[ext_resource type="PackedScene" uid="uid://lb7qfj3h2u1p" path="res://paris/Assets Pack/Assets Pack/CliffProps/cliffProps5.glb" id="7_p4pof"]
+[ext_resource type="PackedScene" uid="uid://d1rb6afns1wn6" path="res://paris/assets-paris/tree.tscn" id="8_fo76b"]
+[ext_resource type="PackedScene" uid="uid://dortks488lj5j" path="res://paris/assets-paris/free__la_tour_eiffel.glb" id="8_msl6q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_myv1i"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53qgs"]
+albedo_color = Color(0.15294118, 0.38431373, 0.11764706, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_c4g8r"]
+size = Vector2(50, 50)
+orientation = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16y7u"]
+size = Vector3(1, 5, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_msl6q"]
+size = Vector3(2, 5, 2.5)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_16y7u"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_msl6q"]
+noise = SubResource("FastNoiseLite_16y7u")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fo76b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvm8m"]
+transparency = 1
+depth_draw_mode = 1
+albedo_color = Color(0.047058824, 0.31764707, 0.46666667, 0.5058824)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_msl6q")
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_fo76b")
+uv1_scale = Vector3(0.04, 0.04, 0.04)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_p4pof"]
+material = SubResource("StandardMaterial3D_xvm8m")
+size = Vector3(50, 1, 15)
+
+[node name="Paris" type="Node3D" unique_id=781459276]
+script = ExtResource("1_fo76b")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=77492134]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1991886436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_myv1i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=63198457]
+material_override = SubResource("StandardMaterial3D_53qgs")
+mesh = SubResource("QuadMesh_c4g8r")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1999872931]
+transform = Transform3D(1, 0, 0, 0, 0.68583107, 0.7277609, 0, -0.7277609, 0.68583107, 0, 11.994101, 0)
+
+[node name="cliffs" type="StaticBody3D" parent="." unique_id=1473844536]
+
+[node name="cliffProps1" parent="cliffs" unique_id=1271051454 instance=ExtResource("3_16y7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.764576, 0, -24.382765)
+
+[node name="cliffProps2" parent="cliffs" unique_id=1356352010 instance=ExtResource("4_msl6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.626922, 1, -24.051376)
+
+[node name="cliffProps3" parent="cliffs" unique_id=1646359246 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3659277, 2, -24.428665)
+
+[node name="cliffProps4" parent="cliffs" unique_id=582857051 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.040401, 2, -24.455622)
+
+[node name="cliffProps6" parent="cliffs" unique_id=2125607675 instance=ExtResource("3_16y7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.899913, -0.028661251, -24.387304)
+
+[node name="cliffProps7" parent="cliffs" unique_id=1439077314 instance=ExtResource("4_msl6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9624329, 0.97133875, -24.055916)
+
+[node name="cliffProps8" parent="cliffs" unique_id=990677830 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.298561, 1.9713387, -24.433205)
+
+[node name="cliffProps9" parent="cliffs" unique_id=1469385981 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6240873, 1.9713387, -24.460161)
+
+[node name="cliffProps10" parent="cliffs" unique_id=1300924126 instance=ExtResource("3_16y7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.590412, 0, -24.382765)
+
+[node name="cliffProps11" parent="cliffs" unique_id=1159749511 instance=ExtResource("4_msl6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.728069, 1, -24.051376)
+
+[node name="cliffProps12" parent="cliffs" unique_id=121767822 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.989063, 2, -24.428665)
+
+[node name="cliffProps13" parent="cliffs" unique_id=1282672175 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.3145895, 2, -24.455622)
+
+[node name="cliffProps14" parent="cliffs" unique_id=1821637080 instance=ExtResource("3_16y7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.345453, 0, -24.382765)
+
+[node name="cliffProps15" parent="cliffs" unique_id=515615380 instance=ExtResource("4_msl6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.207798, 1, -24.051376)
+
+[node name="cliffProps16" parent="cliffs" unique_id=2044069367 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.946805, 2, -24.428665)
+
+[node name="cliffProps17" parent="cliffs" unique_id=1109171063 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.62128, 2, -24.455622)
+
+[node name="cliffProps18" parent="cliffs" unique_id=556534234 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.09807, 2, -24.428665)
+
+[node name="cliffProps5" parent="cliffs" unique_id=1641609503 instance=ExtResource("3_16y7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.764576, 0, -24.382765)
+
+[node name="cliffProps19" parent="cliffs" unique_id=1491042953 instance=ExtResource("4_msl6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.626922, 1, -24.051376)
+
+[node name="cliffProps20" parent="cliffs" unique_id=1957136821 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3659277, 2, -24.428665)
+
+[node name="cliffProps21" parent="cliffs" unique_id=1282288693 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.040401, 2, -24.455622)
+
+[node name="cliffProps22" parent="cliffs" unique_id=850807770 instance=ExtResource("3_16y7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.899913, -0.028661251, -24.387304)
+
+[node name="cliffProps23" parent="cliffs" unique_id=1464127849 instance=ExtResource("4_msl6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9624329, 0.97133875, -24.055916)
+
+[node name="cliffProps24" parent="cliffs" unique_id=184745025 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.298561, 1.9713387, -24.433205)
+
+[node name="cliffProps25" parent="cliffs" unique_id=1348466370 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6240873, 1.9713387, -24.460161)
+
+[node name="cliffProps26" parent="cliffs" unique_id=502775746 instance=ExtResource("3_16y7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.590412, 0, -24.382765)
+
+[node name="cliffProps27" parent="cliffs" unique_id=479796204 instance=ExtResource("4_msl6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.728069, 1, -24.051376)
+
+[node name="cliffProps28" parent="cliffs" unique_id=355567083 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.989063, 2, -24.428665)
+
+[node name="cliffProps29" parent="cliffs" unique_id=1135455481 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.3145895, 2, -24.455622)
+
+[node name="cliffProps30" parent="cliffs" unique_id=332290408 instance=ExtResource("3_16y7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.345453, 0, -24.382765)
+
+[node name="cliffProps31" parent="cliffs" unique_id=1475219429 instance=ExtResource("4_msl6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.207798, 1, -24.051376)
+
+[node name="cliffProps32" parent="cliffs" unique_id=2144774564 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.946805, 2, -24.428665)
+
+[node name="cliffProps33" parent="cliffs" unique_id=626865310 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.62128, 2, -24.455622)
+
+[node name="cliffProps34" parent="cliffs" unique_id=2000771658 instance=ExtResource("5_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.09807, 2, -24.428665)
+
+[node name="cliffProps35" parent="cliffs" unique_id=1865815222 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.843843, 0, -3.389532)
+
+[node name="cliffProps36" parent="cliffs" unique_id=321795657 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.51756, 1, -12.252068)
+
+[node name="cliffProps37" parent="cliffs" unique_id=1601068183 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.891243, 2, -5.990858)
+
+[node name="cliffProps38" parent="cliffs" unique_id=1317067440 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.920315, 2, -9.665315)
+
+[node name="cliffProps39" parent="cliffs" unique_id=1140410930 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.842241, -0.028661251, 7.2749557)
+
+[node name="cliffProps40" parent="cliffs" unique_id=1276572081 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.515957, 0.97133875, -1.5875778)
+
+[node name="cliffProps41" parent="cliffs" unique_id=968667781 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.889639, 1.9713387, 4.6736317)
+
+[node name="cliffProps42" parent="cliffs" unique_id=432135552 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.918713, 1.9713387, 0.9991741)
+
+[node name="cliffProps43" parent="cliffs" unique_id=2008210510 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.831545, 0, 17.96545)
+
+[node name="cliffProps44" parent="cliffs" unique_id=1110369276 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.50526, 1, 9.102921)
+
+[node name="cliffProps45" parent="cliffs" unique_id=1985980555 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.878942, 2, 15.364128)
+
+[node name="cliffProps46" parent="cliffs" unique_id=494894781 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.908016, 2, 11.689674)
+
+[node name="cliffProps47" parent="cliffs" unique_id=1432477716 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.849937, 0, -13.970408)
+
+[node name="cliffProps48" parent="cliffs" unique_id=2108070254 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.523653, 1, -22.832943)
+
+[node name="cliffProps49" parent="cliffs" unique_id=1387233903 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.897337, 2, -16.571732)
+
+[node name="cliffProps50" parent="cliffs" unique_id=225802272 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.926409, 2, -20.246193)
+
+[node name="cliffProps51" parent="cliffs" unique_id=581282775 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.876001, 2, 20.473137)
+
+[node name="cliffProps52" parent="cliffs" unique_id=1688661420 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.843843, 0, -3.389532)
+
+[node name="cliffProps53" parent="cliffs" unique_id=684081677 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.51756, 1, -12.252068)
+
+[node name="cliffProps54" parent="cliffs" unique_id=888924658 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.891243, 2, -5.990858)
+
+[node name="cliffProps55" parent="cliffs" unique_id=1927899165 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.920315, 2, -9.665315)
+
+[node name="cliffProps56" parent="cliffs" unique_id=139603223 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.842241, -0.028661251, 7.2749557)
+
+[node name="cliffProps57" parent="cliffs" unique_id=417185216 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.515957, 0.97133875, -1.5875778)
+
+[node name="cliffProps58" parent="cliffs" unique_id=1198230024 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.889639, 1.9713387, 4.6736317)
+
+[node name="cliffProps59" parent="cliffs" unique_id=402736749 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.918713, 1.9713387, 0.9991741)
+
+[node name="cliffProps60" parent="cliffs" unique_id=1581392790 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.831545, 0, 17.96545)
+
+[node name="cliffProps61" parent="cliffs" unique_id=711175029 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.50526, 1, 9.102921)
+
+[node name="cliffProps62" parent="cliffs" unique_id=2040817000 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.878942, 2, 15.364128)
+
+[node name="cliffProps63" parent="cliffs" unique_id=149412077 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.908016, 2, 11.689674)
+
+[node name="cliffProps64" parent="cliffs" unique_id=1917713915 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.849937, 0, -13.970408)
+
+[node name="cliffProps65" parent="cliffs" unique_id=993178199 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.523653, 1, -22.832943)
+
+[node name="cliffProps66" parent="cliffs" unique_id=810748843 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.897337, 2, -16.571732)
+
+[node name="cliffProps67" parent="cliffs" unique_id=145075167 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.926409, 2, -20.246193)
+
+[node name="cliffProps68" parent="cliffs" unique_id=447010131 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.00057594373, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -0.00057594373, -23.876001, 2, 20.473137)
+
+[node name="cliffProps69" parent="cliffs" unique_id=222993420 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.702938, 0, 2.8970327)
+
+[node name="cliffProps70" parent="cliffs" unique_id=1524389365 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.085466, 1, 11.744051)
+
+[node name="cliffProps71" parent="cliffs" unique_id=335846736 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.664791, 2, 5.4985094)
+
+[node name="cliffProps72" parent="cliffs" unique_id=1734106709 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.573046, 2, 9.171938)
+
+[node name="cliffProps73" parent="cliffs" unique_id=1342320323 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.051943, -0.028661251, -7.7617445)
+
+[node name="cliffProps74" parent="cliffs" unique_id=690105641 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.43447, 0.97133875, 1.0852747)
+
+[node name="cliffProps75" parent="cliffs" unique_id=1441516955 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.013794, 1.9713387, -5.160266)
+
+[node name="cliffProps76" parent="cliffs" unique_id=1271490770 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.92205, 1.9713387, -1.4868402)
+
+[node name="cliffProps77" parent="cliffs" unique_id=1249266698 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.392714, 0, -18.446812)
+
+[node name="cliffProps78" parent="cliffs" unique_id=1031110273 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.77524, 1, -9.599795)
+
+[node name="cliffProps79" parent="cliffs" unique_id=1364191732 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.354565, 2, -15.845336)
+
+[node name="cliffProps80" parent="cliffs" unique_id=2041179121 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.262821, 2, -12.171912)
+
+[node name="cliffProps81" parent="cliffs" unique_id=1915755053 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.361172, 0, 13.472391)
+
+[node name="cliffProps82" parent="cliffs" unique_id=2009536839 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 22.743698, 1, 22.319408)
+
+[node name="cliffProps83" parent="cliffs" unique_id=1023814758 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.323023, 2, 16.073868)
+
+[node name="cliffProps84" parent="cliffs" unique_id=1762575598 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.23128, 2, 19.747295)
+
+[node name="cliffProps85" parent="cliffs" unique_id=711027977 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.519588, 2, -20.95168)
+
+[node name="cliffProps86" parent="cliffs" unique_id=1593554594 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.702938, 0, 2.8970327)
+
+[node name="cliffProps87" parent="cliffs" unique_id=1231994635 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.085466, 1, 11.744051)
+
+[node name="cliffProps88" parent="cliffs" unique_id=159325775 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.664791, 2, 5.4985094)
+
+[node name="cliffProps89" parent="cliffs" unique_id=83151746 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.573046, 2, 9.171938)
+
+[node name="cliffProps90" parent="cliffs" unique_id=2045118681 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.051943, -0.028661251, -7.7617445)
+
+[node name="cliffProps91" parent="cliffs" unique_id=1525073228 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.43447, 0.97133875, 1.0852747)
+
+[node name="cliffProps92" parent="cliffs" unique_id=1893499905 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.013794, 1.9713387, -5.160266)
+
+[node name="cliffProps93" parent="cliffs" unique_id=1759986220 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.92205, 1.9713387, -1.4868402)
+
+[node name="cliffProps94" parent="cliffs" unique_id=264085348 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.392714, 0, -18.446812)
+
+[node name="cliffProps95" parent="cliffs" unique_id=1724481824 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.77524, 1, -9.599795)
+
+[node name="cliffProps96" parent="cliffs" unique_id=982711533 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.354565, 2, -15.845336)
+
+[node name="cliffProps97" parent="cliffs" unique_id=1087893577 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.262821, 2, -12.171912)
+
+[node name="cliffProps98" parent="cliffs" unique_id=690768619 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.361172, 0, 13.472391)
+
+[node name="cliffProps99" parent="cliffs" unique_id=280154809 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 22.743698, 1, 22.319408)
+
+[node name="cliffProps100" parent="cliffs" unique_id=2051464744 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.323023, 2, 16.073868)
+
+[node name="cliffProps101" parent="cliffs" unique_id=344334375 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.23128, 2, 19.747295)
+
+[node name="cliffProps102" parent="cliffs" unique_id=826057924 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.519588, 2, -20.95168)
+
+[node name="cliffProps103" parent="cliffs" unique_id=1666640041 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -2.514626, 0, 23.88281)
+
+[node name="cliffProps104" parent="cliffs" unique_id=234797839 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -11.382313, 1, 23.759846)
+
+[node name="cliffProps105" parent="cliffs" unique_id=1650761813 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -5.11418, 2, 23.98985)
+
+[node name="cliffProps106" parent="cliffs" unique_id=643198822 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -8.7870035, 2, 24.103176)
+
+[node name="cliffProps107" parent="cliffs" unique_id=1761632643 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 8.147021, -0.028661251, 23.636654)
+
+[node name="cliffProps108" parent="cliffs" unique_id=1040048353 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -0.72066486, 0.97133875, 23.513689)
+
+[node name="cliffProps109" parent="cliffs" unique_id=1039366235 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 5.5474677, 1.9713387, 23.743694)
+
+[node name="cliffProps110" parent="cliffs" unique_id=1948607841 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 1.8746431, 1.9713387, 23.857021)
+
+[node name="cliffProps111" parent="cliffs" unique_id=954081271 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 18.834457, 0, 23.38081)
+
+[node name="cliffProps112" parent="cliffs" unique_id=1370927134 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 9.966776, 1, 23.257843)
+
+[node name="cliffProps113" parent="cliffs" unique_id=1616022720 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 16.23491, 2, 23.48785)
+
+[node name="cliffProps114" parent="cliffs" unique_id=723514260 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 12.562083, 2, 23.601175)
+
+[node name="cliffProps115" parent="cliffs" unique_id=586647185 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -13.09258, 0, 24.13154)
+
+[node name="cliffProps116" parent="cliffs" unique_id=1820250190 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -21.960266, 1, 24.008575)
+
+[node name="cliffProps117" parent="cliffs" unique_id=1627299770 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -15.692133, 2, 24.238579)
+
+[node name="cliffProps118" parent="cliffs" unique_id=1435383838 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -19.36496, 2, 24.351906)
+
+[node name="cliffProps119" parent="cliffs" unique_id=1674820827 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 21.3425, 2, 23.36775)
+
+[node name="cliffProps120" parent="cliffs" unique_id=1836010944 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -2.514626, 0, 23.88281)
+
+[node name="cliffProps121" parent="cliffs" unique_id=797263115 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -11.382313, 1, 23.759846)
+
+[node name="cliffProps122" parent="cliffs" unique_id=1279504692 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -5.11418, 2, 23.98985)
+
+[node name="cliffProps123" parent="cliffs" unique_id=576772602 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -8.7870035, 2, 24.103176)
+
+[node name="cliffProps124" parent="cliffs" unique_id=393631505 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 8.147021, -0.028661251, 23.636654)
+
+[node name="cliffProps125" parent="cliffs" unique_id=157270915 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -0.72066486, 0.97133875, 23.513689)
+
+[node name="cliffProps126" parent="cliffs" unique_id=2032203143 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 5.5474677, 1.9713387, 23.743694)
+
+[node name="cliffProps127" parent="cliffs" unique_id=1331967986 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 1.8746431, 1.9713387, 23.857021)
+
+[node name="cliffProps128" parent="cliffs" unique_id=2037296719 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 18.834457, 0, 23.38081)
+
+[node name="cliffProps129" parent="cliffs" unique_id=820615779 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 9.966776, 1, 23.257843)
+
+[node name="cliffProps130" parent="cliffs" unique_id=1288660506 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 16.23491, 2, 23.48785)
+
+[node name="cliffProps131" parent="cliffs" unique_id=617569714 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 12.562083, 2, 23.601175)
+
+[node name="cliffProps132" parent="cliffs" unique_id=742677170 instance=ExtResource("3_16y7u")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -13.09258, 0, 24.13154)
+
+[node name="cliffProps133" parent="cliffs" unique_id=716572061 instance=ExtResource("4_msl6q")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -21.960266, 1, 24.008575)
+
+[node name="cliffProps134" parent="cliffs" unique_id=70795516 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -15.692133, 2, 24.238579)
+
+[node name="cliffProps135" parent="cliffs" unique_id=174235706 instance=ExtResource("6_xvm8m")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, -19.36496, 2, 24.351906)
+
+[node name="cliffProps136" parent="cliffs" unique_id=85170444 instance=ExtResource("5_fo76b")]
+transform = Transform3D(-0.9992076, 0, 0.03980053, 0, 1, 0, -0.03980053, 0, -0.9992076, 21.3425, 2, 23.36775)
+
+[node name="cliffProps137" parent="cliffs" unique_id=382577224 instance=ExtResource("7_p4pof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.105227, 2, -23.491255)
+
+[node name="cliffProps138" parent="cliffs" unique_id=2125175555 instance=ExtResource("7_p4pof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.921635, 2, 24.191236)
+
+[node name="cliffProps139" parent="cliffs" unique_id=1889307243 instance=ExtResource("7_p4pof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.769815, 2, -24.427633)
+
+[node name="cliffProps140" parent="cliffs" unique_id=1888616931 instance=ExtResource("7_p4pof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.808739, 2, 24.191236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cliffs" unique_id=2127556935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.507275, 0, -0.4594741)
+shape = SubResource("BoxShape3D_16y7u")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="cliffs" unique_id=177694180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.47417, 0, -0.4594741)
+shape = SubResource("BoxShape3D_16y7u")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="cliffs" unique_id=1284241501]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.19488144, 0, -23.20288)
+shape = SubResource("BoxShape3D_16y7u")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="cliffs" unique_id=302705587]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.19488144, 0, 22.953434)
+shape = SubResource("BoxShape3D_16y7u")
+
+[node name="eiffel-tower" type="StaticBody3D" parent="." unique_id=843184215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.4224205)
+
+[node name="Sketchfab_Scene" parent="eiffel-tower" unique_id=475705547 instance=ExtResource("8_msl6q")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.6330843, -1.9073486e-06, -0.107605696)
+
+[node name="Front2" type="CollisionShape3D" parent="eiffel-tower" unique_id=1144788348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3162622, 0, 3.7603822)
+shape = SubResource("BoxShape3D_msl6q")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="eiffel-tower" unique_id=2004134630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3162622, 0, -4.4411917)
+shape = SubResource("BoxShape3D_msl6q")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="eiffel-tower" unique_id=1343923916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.349532, 0, -4.4411917)
+shape = SubResource("BoxShape3D_msl6q")
+
+[node name="Front1" type="CollisionShape3D" parent="eiffel-tower" unique_id=157595943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.349532, 0, 3.8971581)
+shape = SubResource("BoxShape3D_msl6q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="eiffel-tower" unique_id=791619570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2272911, -0.41051674, -14.105434)
+mesh = SubResource("BoxMesh_p4pof")
+skeleton = NodePath("../..")
+
+[node name="Tree" parent="." unique_id=937680725 instance=ExtResource("8_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.541385, 0, -5.8771744)
+
+[node name="Tree2" parent="." unique_id=225710504 instance=ExtResource("8_fo76b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.255277, 0, -5.239273)
+
+[node name="Player-paris" parent="." unique_id=1901529417 instance=ExtResource("1_53qgs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39104462, 2.9800215, 17.555925)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1295264113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.490494, 1.6279974, -11.210203)
+text = "This is a tree. C'est un arbre."
+font_size = 100

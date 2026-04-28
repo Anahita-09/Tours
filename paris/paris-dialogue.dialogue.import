@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://drlaqsyhiwrd2"
+path="res://.godot/imported/paris-dialogue.dialogue-58352f699dd9bebca83ff7e598fdb45b.tres"
+
+[deps]
+
+source_file="res://paris/paris-dialogue.dialogue"
+dest_files=["res://.godot/imported/paris-dialogue.dialogue-58352f699dd9bebca83ff7e598fdb45b.tres"]
+
+[params]
+
+defaults=true

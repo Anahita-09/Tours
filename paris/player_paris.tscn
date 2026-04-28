@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c8astipr2ktew"]
+
+[ext_resource type="Script" uid="uid://c5hr3uoc015tx" path="res://paris/player_paris.gd" id="1_bg0fc"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cuphg"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bg0fc"]
+radius = 0.4
+height = 1.8
+
+[node name="Player-paris" type="CharacterBody3D" unique_id=1901529417]
+script = ExtResource("1_bg0fc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=395394167]
+mesh = SubResource("CapsuleMesh_cuphg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1225772648]
+shape = SubResource("CapsuleShape3D_bg0fc")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=154461133]
+transform = Transform3D(1, 0, 0, 0, 0.91996527, 0.39199993, 0, -0.39199993, 0.91996527, 0, 0.782276, 0)
+fov = 60.0

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d1rb6afns1wn6"]
+
+[ext_resource type="PackedScene" uid="uid://c5l6klsp0xx2i" path="res://paris/Assets Pack/Assets Pack/pinetree.glb" id="1_r5oi7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vceyg"]
+
+[node name="Tree" type="StaticBody3D" unique_id=937680725]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=882139785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9057926, 0)
+shape = SubResource("CapsuleShape3D_vceyg")
+
+[node name="pinetree" parent="." unique_id=480507196 instance=ExtResource("1_r5oi7")]

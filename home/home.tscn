@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://yrfro1i85jvd"]
+
+[ext_resource type="Texture2D" uid="uid://dd1maej4mv704" path="res://assets/background-px.png" id="1_nh1o0"]
+[ext_resource type="Script" uid="uid://con1smr82bjia" path="res://home/home.gd" id="1_stxqr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_stxqr"]
+texture = ExtResource("1_nh1o0")
+
+[node name="Home" type="Control" unique_id=375455179]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.9999995
+offset_top = -16.999998
+offset_right = 5.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.00836, 1.047864)
+script = ExtResource("1_stxqr")
+
+[node name="Panel" type="Panel" parent="." unique_id=1390680230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_stxqr")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1903060403]
+
+[node name="TextureButton" type="TextureButton" parent="Node2D" unique_id=675724510]
+offset_left = 126.93878
+offset_top = 338.78445
+offset_right = 1287.3865
+offset_bottom = 2083.4563
+scale = Vector2(0.33243626, 0.32272553)
+
+[node name="TextureButton2" type="TextureButton" parent="Node2D" unique_id=555947748]
+offset_left = 557.34064
+offset_top = 346.419
+offset_right = 2369.047
+offset_bottom = 4121.9434
+scale = Vector2(0.21348196, 0.14786783)
+
+[node name="TextureButton4" type="TextureButton" parent="Node2D" unique_id=22732909]
+offset_left = 979.8088
+offset_top = 340.69305
+offset_right = 2732.2332
+offset_bottom = 4041.6416
+scale = Vector2(0.22126968, 0.15136316)
+
+[node name="TextureButton5" type="TextureButton" parent="Node2D" unique_id=809992945]
+offset_left = 1415.1691
+offset_top = 340.69308
+offset_right = 3152.9805
+offset_bottom = 3973.5947
+scale = Vector2(0.22084768, 0.15735054)
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=1967419788]
+
+[connection signal="pressed" from="Node2D/TextureButton" to="." method="_on_brooklyn_pressed"]
+[connection signal="pressed" from="Node2D/TextureButton2" to="." method="_on_park_pressed"]
+[connection signal="pressed" from="Node2D/TextureButton4" to="." method="_on_ts_pressed"]
+[connection signal="pressed" from="Node2D/TextureButton5" to="." method="_on_liberty_pressed"]

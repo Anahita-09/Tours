@@ -1,0 +1,17 @@
+~ start
+Ana: Hey, welcome to Paris! Salut, bienvenue à Paris!
+Ana: Let's begin your journey to learn French! Commençons votre voyage pour apprendre le français!
+Ana: Pick the place you wish to visit. Choisissez le lieu que vous souhaitez visiter.
+- Eiffel Tower
+	Nathan: You picked the Eiffel Tower.
+- Seine River
+	Nathan: You picked the Seine River.
+- Start again => start
+- End the conversation => END
+Ana: Walk to your chosen location!
+=> END
+
+
+~ tree
+Ana: This is a tree. C'est un arbre.
+=> END
